@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>拼赚赚 - 运营管理后台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+        .image-preview {
+            transition: transform 0.2s;
+        }
+
+        .image-preview:hover {
+            transform: scale(2.5);
+            z-index: 50;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 p-8">
+    <div id="app" class="max-w-7xl mx-auto">
+        <header class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-800">🏮 拼赚赚活动审核后台</h1>
+                <p class="text-gray-500 mt-1">当前数据源：SQLite Database</p>
+            </div>
+            <button @click="fetchData" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">🔄
+                刷新数据</button>
+        </header>
+
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-4 gap-4 mb-8">
+            <div class="bg-white p-6 rounded-lg shadow-sm">
+                <div class="text-gray-500 text-sm">总申请数</div>
+                <div class="text-3xl font-bold">{{ applications.length }}</div>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-sm">
+                <div class="text-gray-500 text-sm">待审核</div>
+                <div class="text-3xl font-bold text-orange-500">{{ pendingCount }}</div>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-sm">
+                <div class="text-gray-500 text-sm">已通过</div>
+                <div class="text-3xl font-bold text-green-500">{{ approvedCount }}</div>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-sm">
+                <div class="text-gray-500 text-sm">已驳回</div>
+                <div class="text-3xl font-bold text-red-500">{{ rejectedCount }}</div>
+            </div>
+        </div>
+
+        <!-- Data Table -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-gray-50 text-gray-600 text-sm border-b">
+                        <th class="p-4">提交时间</th>
+                        <th class="p-4">店铺 / 联系人</th>
+                        <th class="p-4">商品信息</th>
+                        <th class="p-4 text-center">价格体系 (供 / 活)</th>
+                        <th class="p-4">佣金/毛利</th>
+                        <th class="p-4">比价截图</th>
+                        <th class="p-4">状态</th>
+                        <th class="p-4 text-center">操作</th>
+                    </tr>
+                </thead>
+                <tbody class="text-sm">
+                    <tr v-for="app in applications" :key="app.id" class="border-b hover:bg-gray-50 transition">
+                        <td class="p-4 text-gray-500 whitespace-nowrap">{{ formatDate(app.submittedAt) }}</td>
+                        <td class="p-4">
+                            <div class="font-bold text-gray-800">{{ app.shopnInfo.shopName }}</div>
+                            <div class="text-xs text-gray-500 mt-1">{{ app.shopnInfo.contactPerson }} | {{
+                                app.shopnInfo.contactPhone }}</div>
+                        </td>
+                        <td class="p-4 max-w-xs">
+                            <div class="flex items-center gap-3">
+                                <div class="relative group cursor-pointer"
+                                    @click="viewImages(app.productInfo.productImgs || [], 0)">
+                                    <img v-if="app.productInfo.productImgs?.[0]" :src="app.productInfo.productImgs[0]"
+                                        class="w-12 h-12 rounded object-cover border image-preview">
+                                    <span v-if="app.productInfo.productImgs?.length > 1"
+                                        class="absolute bottom-0 right-0 bg-black/60 text-white text-[10px] px-1 rounded-tl">
+                                        {{ app.productInfo.productImgs.length }}
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <div class="font-medium text-gray-800 truncate"
+                                        :title="app.productInfo.productName">{{ app.productInfo.productName }}</div>
+                                    <div class="text-xs text-cny-red my-0.5 truncate w-48"
+                                        v-if="app.productInfo.sellingPoint">
+                                        {{ app.productInfo.sellingPoint }}
+                                    </div>
+                                    <div class="text-xs text-gray-500">
+                                        库存: {{ app.productInfo.stockQty }} |
+                                        {{ app.productInfo.origin }} |
+                                        {{ app.productInfo.spec || '-' }} |
+                                        {{ app.productInfo.logisticsCompany || '未填物流' }}
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="p-4 text-center font-mono">
+                            <div class="text-xs text-gray-400">供: <span class="text-gray-800 font-bold">¥{{
+                                    app.priceInfo.supplyPrice }}</span></div>
+                            <div class="text-xs text-red-400">活: <span class="text-red-600 font-bold">¥{{
+                                    app.priceInfo.activityPrice }}</span></div>
+                        </td>
+                        <td class="p-4 text-green-600 font-bold font-mono">
+                            +¥{{ (app.priceInfo.activityPrice - app.priceInfo.supplyPrice).toFixed(2) }}
+                        </td>
+                        <td class="p-4">
+                            <div class="flex -space-x-2">
+                                <img v-for="(img, idx) in app.priceInfo.priceComparisonImgs" :src="img"
+                                    class="w-8 h-8 rounded-full border-2 border-white object-cover cursor-pointer image-preview"
+                                    @click="viewImages(app.priceInfo.priceComparisonImgs || [], idx)">
+                                <span v-if="!app.priceInfo.priceComparisonImgs?.length"
+                                    class="text-xs text-red-500">无截图</span>
+                            </div>
+                        </td>
+                        <td class="p-4">
+                            <span :class="{
+                                'bg-orange-100 text-orange-600': app.status === 'PENDING',
+                                'bg-green-100 text-green-600': app.status === 'APPROVED',
+                                'bg-red-100 text-red-600': app.status === 'REJECTED'
+                            }" class="px-2 py-1 rounded text-xs font-bold">
+                                {{ statusMap[app.status] }}
+                            </span>
+                        </td>
+                        <td class="p-4 text-center">
+                            <div v-if="app.status === 'PENDING'" class="flex gap-2 justify-center">
+                                <button @click="updateStatus(app.id, 'approve')"
+                                    class="bg-green-500 text-white px-3 py-1 rounded text-xs hover:bg-green-600 transition">通过</button>
+                                <button @click="updateStatus(app.id, 'reject')"
+                                    class="bg-red-500 text-white px-3 py-1 rounded text-xs hover:bg-red-600 transition">驳回</button>
+                            </div>
+                            <div v-else class="text-gray-400 text-xs">已归档</div>
+                        </td>
+                    </tr>
+                    <tr v-if="applications.length === 0">
+                        <td colspan="8" class="p-8 text-center text-gray-400">暂无数据</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Image Viewer Carousel -->
+        <div v-if="currentImageList.length > 0"
+            class="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-50 transition-opacity"
+            @click="closeImageViewer">
+
+            <div class="relative w-full h-full flex items-center justify-center" @click.stop>
+                <!-- Close Button -->
+                <button @click="closeImageViewer"
+                    class="absolute top-8 right-8 text-white text-4xl opacity-70 hover:opacity-100 transition z-50 cursor-pointer drop-shadow-md">
+                    &times;
+                </button>
+
+                <!-- Prev Button -->
+                <button v-if="currentImageList.length > 1" @click="prevImage"
+                    class="absolute left-8 top-1/2 -translate-y-1/2 w-12 h-12 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white backdrop-blur-md transition cursor-pointer z-50">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                        stroke="currentColor" class="w-6 h-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                    </svg>
+                </button>
+
+                <!-- Image Container -->
+                <div class="relative max-w-[90vw] max-h-[90vh]">
+                    <img :src="currentImageList[currentImageIndex]"
+                        class="max-w-full max-h-[90vh] rounded-lg shadow-2xl object-contain bg-black/50">
+
+                    <!-- Counter -->
+                    <div v-if="currentImageList.length > 1"
+                        class="absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-white text-sm font-medium tracking-wide">
+                        {{ currentImageIndex + 1 }} / {{ currentImageList.length }}
+                    </div>
+                </div>
+
+                <!-- Next Button -->
+                <button v-if="currentImageList.length > 1" @click="nextImage"
+                    class="absolute right-8 top-1/2 -translate-y-1/2 w-12 h-12 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white backdrop-blur-md transition cursor-pointer z-50">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                        stroke="currentColor" class="w-6 h-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const { createApp } = Vue;
+
+        createApp({
+            data() {
+                return {
+                    applications: [],
+                    currentImageList: [],
+                    currentImageIndex: 0,
+                    statusMap: {
+                        'PENDING': '待审核',
+                        'APPROVED': '已通过',
+                        'REJECTED': '已驳回'
+                    }
+                }
+            },
+            computed: {
+                pendingCount() { return this.applications.filter(a => a.status === 'PENDING').length },
+                approvedCount() { return this.applications.filter(a => a.status === 'APPROVED').length },
+                rejectedCount() { return this.applications.filter(a => a.status === 'REJECTED').length }
+            },
+            methods: {
+                async fetchData() {
+                    try {
+                        const res = await fetch('/api/activity/list');
+                        this.applications = await res.json();
+                    } catch (e) {
+                        alert('数据加载失败');
+                    }
+                },
+                formatDate(dateStr) {
+                    if (!dateStr) return '-';
+                    return new Date(dateStr).toLocaleString('zh-CN', { hour12: false });
+                },
+                viewImages(images, index = 0) {
+                    if (!images || !images.length) return;
+                    this.currentImageList = images;
+                    this.currentImageIndex = index;
+                },
+                closeImageViewer() {
+                    this.currentImageList = [];
+                    this.currentImageIndex = 0;
+                },
+                nextImage() {
+                    if (this.currentImageIndex < this.currentImageList.length - 1) {
+                        this.currentImageIndex++;
+                    } else {
+                        // Optional: loop back to start
+                        // this.currentImageIndex = 0;
+                    }
+                },
+                prevImage() {
+                    if (this.currentImageIndex > 0) {
+                        this.currentImageIndex--;
+                    } else {
+                        // Optional: loop to end
+                        // this.currentImageIndex = this.currentImageList.length - 1;
+                    }
+                },
+                async updateStatus(id, action) {
+                    if (!confirm(`确定要${action === 'approve' ? '通过' : '驳回'}该申请吗？`)) return;
+
+                    try {
+                        const res = await fetch(`/api/activity/${action}`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ id })
+                        });
+                        const data = await res.json();
+                        if (data.success) {
+                            this.fetchData(); // Reload
+                        } else {
+                            alert('操作失败');
+                        }
+                    } catch (e) {
+                        alert('网络错误');
+                    }
+                }
+            },
+            mounted() {
+                this.fetchData();
+            }
+        }).mount('#app');
+    </script>
+</body>
+
+</html>

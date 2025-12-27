@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>拼赚赚 · 蛇年大吉</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cny-red': '#C41E3A', // 故宫红 / Cinnabar
+                        'cny-gold': '#D4AF37', // 哑光金 / Matte Gold
+                        'cny-cream': '#FDFBF7', // 宣纸白 / Rice Paper
+                        'cny-dark': '#2C0E0F',
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif SC"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FDFBF7;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C41E3A' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .cloud-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='20' viewBox='0 0 100 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M21.184 20c.357-.13.72-.264 1.088-.402l1.768-.661C33.64 15.347 39.647 14 50 14c10.271 0 15.362 1.222 24.629 4.928.955.383 1.869.74 2.75 1.072h6.225c-2.51-.73-5.139-1.691-8.233-2.928C65.888 13.278 60.562 12 50 12c-10.626 0-16.855 1.397-26.66 5.063l-1.767.662c-2.475.923-4.66 1.674-6.724 2.275h6.335zm0-20C13.258 2.892 8.077 4 0 4V2c5.744 0 9.951-.574 14.85-2h6.334zM77.38 0C85.239 2.966 90.502 4 100 4V2c-6.842 0-11.386-.6-16.396-2h-6.225zM0 14c8.44 0 13.718-1.21 22.272-4.402l1.768-.661C33.64 5.347 39.647 4 50 4c10.271 0 15.362 1.222 24.629 4.928C84.112 12.722 89.438 14 100 14v-2c-10.271 0-15.362-1.222-24.629-4.928C65.888 3.278 60.562 2 50 2 39.374 2 33.145 3.397 23.34 7.063l-1.767.662C13.258 10.892 8.077 12 0 12v2z' fill='%23ffffff' fill-opacity='0.2' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .lantern-shadow {
+            box-shadow: 0 10px 15px -3px rgba(196, 30, 58, 0.2), 0 4px 6px -2px rgba(196, 30, 58, 0.1);
+        }
+
+        /* Custom form inputs */
+        .input-cny {
+            border: 1px solid #E5E7EB;
+            transition: all 0.3s;
+        }
+
+        .input-cny:focus {
+            border-color: #C41E3A;
+            box-shadow: 0 0 0 2px rgba(196, 30, 58, 0.1);
+        }
+    </style>
+</head>
+
+<body class="pb-12 text-cny-dark">
+
+    <!-- Hero Section -->
+    <div class="relative bg-cny-red pt-10 pb-12 overflow-hidden rounded-b-[40px] shadow-xl">
+        <div class="absolute inset-0 cloud-pattern opacity-30"></div>
+        <div
+            class="absolute top-0 right-0 w-24 h-24 bg-cny-gold opacity-20 rounded-full blur-3xl transform translate-x-10 -translate-y-10">
+        </div>
+
+        <div class="relative z-10 text-center px-6">
+            <div
+                class="inline-block border border-cny-gold/30 bg-black/10 backdrop-blur-sm rounded-full px-4 py-1 mb-4">
+                <span class="text-cny-gold text-xs font-serif tracking-widest">二〇二六 · 乙巳蛇年</span>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-serif font-bold text-white mb-2 tracking-wide drop-shadow-md">
+                拼赚赚<span class="text-2xl align-top text-cny-gold mx-1">●</span>拼年货
+            </h1>
+            <p class="text-white/80 text-sm tracking-widest font-light mt-2">新春年货节 · 拼好多年货</p>
+        </div>
+    </div>
+
+    <!-- Main Form -->
+    <div class="max-w-md mx-auto px-4 mt-6">
+        <form id="activityForm" class="space-y-6">
+
+            <!-- Card: Shop Info -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <h2 class="font-serif text-xl border-l-4 border-cny-red pl-3 mb-5 text-cny-dark flex items-center">
+                    <span class="flex-1">商家信息</span>
+                    <span class="text-xs font-sans text-gray-400 font-normal">STEP 01</span>
+                </h2>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">店铺名称</label>
+                        <input type="text" name="shopnInfo.shopName" required
+                            class="w-full px-4 py-3 rounded-xl bg-gray-50 input-cny outline-none"
+                            placeholder="请填写您的店铺全称">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label
+                                class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">联系人</label>
+                            <input type="text" name="shopnInfo.contactPerson" required
+                                class="w-full px-4 py-3 rounded-xl bg-gray-50 input-cny outline-none" placeholder="称呼">
+                        </div>
+                        <div>
+                            <label
+                                class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">手机号</label>
+                            <input type="tel" name="shopnInfo.contactPhone" required pattern="^1[3-9]\d{9}$"
+                                class="w-full px-4 py-3 rounded-xl bg-gray-50 input-cny outline-none"
+                                placeholder="11位手机号">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card: Product Info -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <h2 class="font-serif text-xl border-l-4 border-cny-red pl-3 mb-5 text-cny-dark flex items-center">
+                    <span class="flex-1">商品信息</span>
+                    <span class="text-xs font-sans text-gray-400 font-normal">STEP 02</span>
+                </h2>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">商品名</label>
+                        <input type="text" name="productInfo.productName" required
+                            class="w-full px-4 py-3 rounded-xl bg-gray-50 input-cny outline-none"
+                            placeholder="如：[新春礼盒] 智利车厘子">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">商品卖点</label>
+                        <input type="text" name="productInfo.sellingPoint" required
+                            class="w-full px-4 py-3 rounded-xl bg-gray-50 input-cny outline-none"
+                            placeholder="一句话描述核心优势，如：顺丰包邮 坏果包赔">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="col-span-1">
+                            <label
+                                class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">规格</label>
+                            <input type="text" name="productInfo.spec" required
+                                class="w-full px-4 py-3 rounded-xl bg-gray-50 input-cny outline-none"
+                                placeholder="如：5斤装 / 2个装">
+                        </div>
+                        <div class="col-span-1">
+                            <label
+                                class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">快递/物流</label>
+                            <input type="text" name="productInfo.logisticsCompany" required
+                                class="w-full px-4 py-3 rounded-xl bg-gray-50 input-cny outline-none"
+                                placeholder="如：顺丰 / 京东 / 中通">
+                        </div>
+                    </div>
+
+                    <!-- Refined Image Upload -->
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">商品主图 <span
+                                class="text-cny-red">*</span></label>
+                        <div class="grid grid-cols-4 gap-2">
+                            <div class="aspect-square rounded-xl border-2 border-dashed border-gray-300 flex flex-col items-center justify-center text-gray-400 cursor-pointer hover:border-cny-red hover:text-cny-red transition bg-gray-50"
+                                id="productImageDropzone">
+                                <span class="text-2xl">+</span>
+                                <span class="text-[10px] mt-1">上传</span>
+                                <input type="file" id="productImageInput" accept="image/*" multiple class="hidden">
+                            </div>
+                            <!-- Previews will be injected here as siblings -->
+                            <div id="productImagePreviewContainer" class="contents"></div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label
+                                class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">库存</label>
+                            <input type="number" name="productInfo.stockQty" required
+                                class="w-full px-4 py-3 rounded-xl bg-gray-50 input-cny outline-none" placeholder="数量">
+                        </div>
+                        <div>
+                            <label
+                                class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">产地</label>
+                            <input type="text" name="productInfo.origin" required
+                                class="w-full px-4 py-3 rounded-xl bg-gray-50 input-cny outline-none"
+                                placeholder="如：烟台">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card: Price (The Core) -->
+            <div
+                class="bg-gradient-to-br from-cny-red/5 to-transparent p-6 rounded-2xl border border-cny-red/20 relative overflow-hidden">
+                <div class="absolute -right-6 -top-6 text-9xl text-cny-red opacity-5 select-none font-serif">赚</div>
+
+                <h2
+                    class="font-serif text-xl border-l-4 border-cny-red pl-3 mb-5 text-cny-dark flex items-center relative z-10">
+                    <span class="flex-1">商品价格</span>
+                    <span class="text-xs font-sans text-cny-red/60 font-normal">核心</span>
+                </h2>
+
+                <div class="space-y-4 relative z-10">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 mb-1">市场指导价</label>
+                        <div class="relative">
+                            <span class="absolute left-4 top-3 text-gray-400">¥</span>
+                            <input type="number" name="priceInfo.marketPrice" required step="0.01"
+                                class="w-full pl-8 pr-4 py-3 rounded-xl bg-white/80 input-cny outline-none"
+                                placeholder="0.00">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-800 mb-1">供货价 (底价)</label>
+                        <div class="relative">
+                            <span class="absolute left-4 top-3 text-gray-800 font-bold">¥</span>
+                            <input type="number" name="priceInfo.supplyPrice" required step="0.01"
+                                class="w-full pl-8 pr-4 py-3 rounded-xl bg-white border-2 border-transparent focus:border-cny-dark outline-none font-bold text-cny-dark"
+                                placeholder="0.00">
+                        </div>
+                    </div>
+
+
+
+
+
+                    <!-- Contrast Screenshots -->
+                    <div class="mt-4">
+                        <label class="block text-xs font-bold text-gray-500 mb-2">比价截图 (选填)</label>
+                        <div class="p-4 bg-white/60 border-2 border-dashed border-cny-gold/30 rounded-xl hover:bg-white hover:border-cny-gold transition cursor-pointer group"
+                            id="compareImageDropzone">
+                            <input type="file" id="compareImageInput" accept="image/*" multiple class="hidden">
+                            <div class="flex flex-col items-center justify-center text-center py-2">
+                                <div
+                                    class="w-10 h-10 rounded-full bg-cny-gold/10 text-cny-gold flex items-center justify-center text-lg mb-2 group-hover:bg-cny-gold group-hover:text-white transition">
+                                    ⚖️
+                                </div>
+                                <span class="text-xs text-gray-500">点击上传淘宝/京东/拼多多截图</span>
+                            </div>
+                        </div>
+                        <div id="compareImagePreviewContainer" class="flex gap-2 mt-2 overflow-x-auto pb-2"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit"
+                class="w-full bg-cny-red text-cny-gold font-serif font-bold text-xl py-4 rounded-xl shadow-xl hover:bg-red-800 transform active:scale-[0.98] transition flex items-center justify-center gap-2">
+                <span>立即提交</span>
+                <span class="text-sm opacity-80 font-sans font-normal">开启蛇年鸿运</span>
+            </button>
+
+            <p class="text-center text-xs text-gray-400 pb-8 px-4 leading-relaxed">我们将尽快审核，如果您的商品入选，我们的工作人员将主动和您联系。</p>
+
+        </form>
+    </div>
+
+    <!-- Hidden Logic Fields -->
+    <input type="hidden" name="shopnInfo.mainCategory" value="默认">
+    <!-- Note: Simplified category for UI cleanness requested by "Guochao" minimal style, or we can add back if validated -->
+
+    <script>
+        // --- Logic remains similar, just adapted to new DOM structure ---
+        const state = { productImgs: [], compareImgs: [] };
+
+        // Elements
+        const form = document.getElementById('activityForm');
+
+        // Logic Removed: Calculator & Commission Error
+
+        // Image Uploader Generic
+        function bindUpload(inputId, zoneId, containerId, stateKey, isGrid = false) {
+            const input = document.getElementById(inputId);
+            const zone = document.getElementById(zoneId);
+            const container = document.getElementById(containerId);
+
+            zone.addEventListener('click', () => input.click());
+
+            input.addEventListener('change', (e) => {
+                Array.from(e.target.files).forEach(file => {
+                    const reader = new FileReader();
+                    reader.onload = (ev) => {
+                        state[stateKey].push(ev.target.result);
+
+                        const div = document.createElement('div');
+                        // Styling depending on context
+                        if (isGrid) {
+                            div.className = 'aspect-square rounded-xl bg-cover bg-center border border-gray-100 shadow-sm relative col-span-1';
+                        } else {
+                            div.className = 'w-16 h-16 flex-shrink-0 rounded-lg bg-cover bg-center border border-gray-100 shadow-sm relative';
+                        }
+                        div.style.backgroundImage = `url(${ev.target.result})`;
+
+                        // X button
+                        const x = document.createElement('div');
+                        x.className = 'absolute -top-1 -right-1 w-5 h-5 bg-black/50 text-white rounded-full flex items-center justify-center text-xs cursor-pointer';
+                        x.innerHTML = '×';
+                        x.onclick = () => div.remove(); // Simple remove from DOM (State sync omitted for proto)
+
+                        div.appendChild(x);
+                        container.appendChild(div);
+                    }
+                    reader.readAsDataURL(file);
+                });
+            });
+        }
+
+        bindUpload('productImageInput', 'productImageDropzone', 'productImagePreviewContainer', 'productImgs', true);
+        bindUpload('compareImageInput', 'compareImageDropzone', 'compareImagePreviewContainer', 'compareImgs', false);
+
+        // Submit
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Re-validate count
+            const pCount = document.getElementById('productImagePreviewContainer').children.length;
+            if (pCount < 1) return alert('请上传商品主图');
+            // Compare images are now optional
+
+            const formData = new FormData(form);
+            const payload = {
+                shopnInfo: {
+                    shopName: formData.get('shopnInfo.shopName'),
+                    contactPerson: formData.get('shopnInfo.contactPerson'),
+                    contactPhone: formData.get('shopnInfo.contactPhone'),
+                    mainCategory: '通用',
+                },
+                productInfo: {
+                    productName: formData.get('productInfo.productName'),
+                    sellingPoint: formData.get('productInfo.sellingPoint'),
+                    categoryId: 'default',
+                    productImgs: state.productImgs,
+                    origin: formData.get('productInfo.origin'),
+                    stockQty: Number(formData.get('productInfo.stockQty')),
+                    spec: formData.get('productInfo.spec'),
+                    logisticsCompany: formData.get('productInfo.logisticsCompany'),
+                },
+                priceInfo: {
+                    marketPrice: Number(formData.get('priceInfo.marketPrice')),
+                    supplyPrice: Number(formData.get('priceInfo.supplyPrice')),
+                    activityPrice: Number(formData.get('priceInfo.activityPrice')),
+                    priceComparisonImgs: state.compareImgs,
+                    afterSalesPolicy: '默认',
+                }
+            };
+
+            try {
+                const res = await fetch('/api/activity/apply', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const json = await res.json();
+                if (json.success) {
+                    alert('🎉 提报成功！\n请等待运营人员审核。');
+                    location.reload();
+                } else {
+                    alert('提交失败: ' + json.message);
+                }
+            } catch (err) {
+                alert('网络错误');
+            }
+        });
+
+    </script>
+</body>
+
+</html>
